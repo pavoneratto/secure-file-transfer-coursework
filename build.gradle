@@ -1,0 +1,49 @@
+plugins { id 'java' }
+
+group = 'ru.spbgut'
+version = '1.0'
+repositories { mavenCentral() }
+
+def os = System.getProperty('os.name').toLowerCase(Locale.ROOT)
+def family = os.contains('windows') ? 'win' : os.contains('mac') ? 'mac' : 'linux'
+def arch = System.getProperty('os.arch')
+def fxPlatform = family + (['aarch64', 'arm64'].contains(arch) ? '-aarch64' : '')
+
+dependencies {
+    ['base', 'graphics', 'controls'].each { part ->
+        implementation("org.openjfx:javafx-${part}:17.0.16:${fxPlatform}") { transitive = false }
+    }
+    implementation 'org.apache.logging.log4j:log4j-api:2.25.3'
+    runtimeOnly 'org.apache.logging.log4j:log4j-core:2.25.3'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 16
+    options.encoding = 'UTF-8'
+}
+test { useJUnitPlatform() }
+javadoc {
+    // Gradle uses its default charset for the option file that contains the source paths.
+    options.jFlags '-Dfile.encoding=' + java.nio.charset.Charset.defaultCharset().name()
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.docEncoding = 'UTF-8'
+    options.memberLevel = JavadocMemberLevel.PRIVATE
+    options.addBooleanOption('Xdoclint:all', true)
+    options.addBooleanOption('Werror', true)
+    options.addBooleanOption('notimestamp', true)
+    options.addBooleanOption('-no-platform-links', true)
+    title = 'Secure Transfer — документация'
+}
+jar {
+    archiveFileName = 'secure-transfer.jar'
+    manifest { attributes 'Main-Class': 'ru.spbgut.transfer.Main', 'Multi-Release': 'true' }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from { configurations.runtimeClasspath.collect { zipTree(it) } }
+    exclude 'module-info.class', 'META-INF/versions/**/module-info.class',
+            'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/INDEX.LIST'
+}
+build.dependsOn javadoc

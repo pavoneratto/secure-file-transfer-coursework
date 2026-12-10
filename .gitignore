@@ -1,0 +1,9 @@
+.gradle/
+build/
+client/
+server/
+inbox/
+logs/
+*.p12
+password.txt
+*.part

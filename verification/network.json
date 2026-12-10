@@ -1,0 +1,85 @@
+{
+  "port": "55118",
+  "cli": [
+    {
+      "name": "pair-1.bin",
+      "cipher": "AES-GCM",
+      "sig": "Ed25519",
+      "profile": "client",
+      "exit": 0,
+      "response": "Файл принят. 1024 байт. TLS_AES_128_GCM_SHA256 / Ed25519\n19:57:16 INFO  Подтверждено: 1024 байт, TLS_AES_128_GCM_SHA256, Ed25519",
+      "digest": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9"
+    },
+    {
+      "name": "pair-2.bin",
+      "cipher": "AES-GCM",
+      "sig": "ECDSA",
+      "profile": "client",
+      "exit": 0,
+      "response": "Файл принят. 1024 байт. TLS_AES_128_GCM_SHA256 / ECDSA\n19:57:17 INFO  Подтверждено: 1024 байт, TLS_AES_128_GCM_SHA256, ECDSA",
+      "digest": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9"
+    },
+    {
+      "name": "pair-3.bin",
+      "cipher": "ChaCha20",
+      "sig": "Ed25519",
+      "profile": "client",
+      "exit": 0,
+      "response": "Файл принят. 1024 байт. TLS_CHACHA20_POLY1305_SHA256 / Ed25519\n19:57:17 INFO  Подтверждено: 1024 байт, TLS_CHACHA20_POLY1305_SHA256, Ed25519",
+      "digest": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9"
+    },
+    {
+      "name": "pair-4.bin",
+      "cipher": "ChaCha20",
+      "sig": "ECDSA",
+      "profile": "client",
+      "exit": 0,
+      "response": "Файл принят. 1024 байт. TLS_CHACHA20_POLY1305_SHA256 / ECDSA\n19:57:18 INFO  Подтверждено: 1024 байт, TLS_CHACHA20_POLY1305_SHA256, ECDSA",
+      "digest": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9"
+    },
+    {
+      "name": "pair-1.bin",
+      "cipher": "AES-GCM",
+      "sig": "Ed25519",
+      "profile": "client",
+      "exit": 1,
+      "response": "19:57:18 ERROR Ошибка: Файл с таким именем уже существует."
+    },
+    {
+      "name": "limit.bin",
+      "cipher": "ChaCha20",
+      "sig": "ECDSA",
+      "profile": "client",
+      "exit": 0,
+      "response": "Файл принят. 8388608 байт. TLS_CHACHA20_POLY1305_SHA256 / ECDSA\n19:57:19 INFO  Подтверждено: 8388608 байт, TLS_CHACHA20_POLY1305_SHA256, ECDSA",
+      "digest": "b16bd32b101132fd0102461bc75ea65442c37293ac881ae953486c8ac26a7388"
+    },
+    {
+      "name": "over.bin",
+      "cipher": "AES-GCM",
+      "sig": "Ed25519",
+      "profile": "client",
+      "exit": 1,
+      "response": "19:57:20 ERROR Ошибка: Файл больше 8 МиБ."
+    },
+    {
+      "name": "unknown.bin",
+      "cipher": "AES-GCM",
+      "sig": "Ed25519",
+      "profile": "other",
+      "exit": 1,
+      "response": "19:57:23 ERROR Ошибка: Не удалось подтвердить TLS-соединение."
+    },
+    {
+      "name": "unknown.bin",
+      "cipher": "AES-GCM",
+      "sig": "Ed25519",
+      "profile": "other",
+      "exit": 1,
+      "response": "19:57:24 ERROR Ошибка: Подпись отправителя не подтверждена."
+    }
+  ],
+  "gui": "ok-text Файл принят. 96 байт. TLS_AES_128_GCM_SHA256 / Ed25519\nok-empty Файл принят. 0 байт. TLS_CHACHA20_POLY1305_SHA256 / ECDSA\nbad-duplicate Ошибка. Файл с таким именем уже существует.\nbad-port Ошибка. Порт должен быть числом от 1 до 65535.\nDec 08, 2026 7:57:25 PM com.sun.javafx.application.PlatformImpl startup\nWARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @7eda2dbb'\n19:57:26 INFO  Подтверждено: 96 байт, TLS_AES_128_GCM_SHA256, Ed25519\n19:57:26 INFO  Подтверждено: 0 байт, TLS_CHACHA20_POLY1305_SHA256, ECDSA\n19:57:26 WARN  Отправка отклонена: Файл с таким именем уже существует.\n19:57:26 WARN  Отправка отклонена: Порт должен быть числом от 1 до 65535.",
+  "txtsize": 96,
+  "txtdigest": "9bce1fdc993eee5930090cc9d58a575708821083f0d14b1b2369dac08882453e"
+}
